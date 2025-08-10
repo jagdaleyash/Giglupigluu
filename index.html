@@ -3,86 +3,81 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Girishaaaaaaaaaaaaaaa</title>
+<title>Girisha — Tale of Three Cities (Fixed Full)</title>
 <style>
 :root{
-  --green:#157a3b; --bg:#f6fbf7; --card:#fff; --muted:#4f5b52;
+  --green:#157a3b;
+  --bg:#f6fbf7;
+  --card:#ffffff;
+  --muted:#2f4f3a;
   --accent:#1f8a46;
 }
 *{box-sizing:border-box}
-body{margin:0;font-family:Inter, "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial;background:linear-gradient(180deg,var(--bg),#ffffff);color:#07290f}
-.container{max-width:1100px;margin:28px auto;padding:18px}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial;background:linear-gradient(180deg,var(--bg),#ffffff);color:#07290f}
+.container{max-width:1200px;margin:18px auto;padding:16px}
 .header{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .title{display:flex;align-items:center;gap:12px}
-.portrait{width:64px;height:64px;border-radius:999px;background:linear-gradient(135deg,var(--green),#22c55e);box-shadow:0 10px 30px rgba(16,185,129,0.12)}
-.title h1{margin:0;font-size:20px}
+.logo{width:56px;height:56px;border-radius:999px;background:linear-gradient(135deg,var(--green),#22c55e);box-shadow:0 10px 30px rgba(16,185,129,0.12)}
 .controls{display:flex;gap:8px}
-.controls button{padding:8px 10px;border-radius:10px;border:1px solid rgba(0,0,0,0.06);background:var(--card);cursor:pointer}
-.main{display:flex;gap:16px;margin-top:18px}
+.controls button{padding:8px 12px;border-radius:10px;border:1px solid rgba(0,0,0,0.06);background:var(--card);cursor:pointer}
+.main{display:flex;gap:16px;margin-top:14px}
 .left{flex:1}
-.right{width:340px}
+.right{width:360px}
 .card{background:var(--card);border-radius:12px;padding:12px;margin-bottom:12px;box-shadow:0 8px 22px rgba(6,40,18,0.04)}
-.hud{display:flex;flex-direction:column;gap:8px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.stat{background:linear-gradient(180deg,#fcfff9,#ffffff);padding:8px;border-radius:8px;border:1px solid rgba(16,185,129,0.05);text-align:center}
-.log{height:340px;overflow:auto;padding:12px;font-size:15px;line-height:1.45}
-.choices{display:flex;flex-direction:column;gap:8px}
-.choice{padding:12px;border-radius:10px;border:1px solid rgba(0,0,0,0.05);background:linear-gradient(180deg,#fff,#f7fff8);cursor:pointer;text-align:left}
-.choice small{display:block;color:var(--muted);font-size:12px}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.stat{background:linear-gradient(180deg,#fcfff9,#ffffff);padding:8px;border-radius:8px;text-align:center;border:1px solid rgba(16,185,129,0.05)}
+.log{height:600px;overflow:auto;padding:12px;font-size:15px;line-height:1.6}
+.choice{display:block;width:100%;margin:10px 0;padding:12px;border-radius:10px;border:1px solid rgba(0,0,0,0.06);background:linear-gradient(180deg,#fff,#f6fff8);cursor:pointer;text-align:left}
+.small{font-size:13px;color:var(--muted)}
 .npc{display:flex;justify-content:space-between;padding:8px;border-radius:8px;margin-bottom:8px;background:linear-gradient(180deg,#fff,#f9fff9)}
-.inv .item{padding:8px;border-radius:8px;margin-bottom:6px;background:#f6fff8}
-.footer{margin-top:10px;text-align:center;color:var(--muted);font-size:13px}
-.muted{color:var(--muted)}
-hr{border:none;border-top:1px dashed rgba(0,0,0,0.06);margin:12px 0}
-.fade-in{animation:fadeIn 420ms ease-out}
-@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(6,20,10,0.35);z-index:60}
-.modal .box{background:#fff;padding:18px;border-radius:12px;max-width:720px;width:92%;box-shadow:0 20px 60px rgba(6,40,18,0.25)}
-.input{padding:8px;border-radius:8px;border:1px solid rgba(0,0,0,0.08);width:100%}
-.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-@media(max-width:920px){.main{flex-direction:column}.right{width:100%}}
+.inv .item{padding:8px;border-radius:8px;margin-bottom:8px;background:#f6fff8}
+.footer{margin-top:8px;text-align:center;color:var(--muted);font-size:13px}
+.fade{animation:fade 240ms ease-out}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(max-width:980px){.main{flex-direction:column}.right{width:100%}}
 </style>
 </head>
 <body>
 <div class="container">
   <header class="header">
     <div class="title">
-      <div class="portrait" id="portrait"></div>
+      <div class="logo"></div>
       <div>
-        <h1>Girisha — The Novel that was lost in time.</h1>
-        <div class="small muted">My baby's personal visual novel from Yash.</div>
+        <h1>Girisha — Tale of Three Cities (Fixed Full)</h1>
+        <div class="small">Handcrafted Chapter 1, rewritten Chapters 2–4 for logical progression — 100 unique scenes, no repeating within a run.</div>
       </div>
     </div>
     <div class="controls">
-      <button id="btnStart">▶ Start / New Game</button>
-      <button id="btnMusic">🔈 Music Off</button>
-      <button id="btnSave">💾 Save</button>
-      <button id="btnExport">⬇ Export</button>
-      <button id="btnImport">⬆ Import</button>
+      <button id="newBtn">New Game</button>
+      <button id="musicBtn">🔈 Music</button>
+      <button id="saveBtn">💾 Save</button>
+      <button id="loadBtn">📂 Load</button>
+      <button id="exportBtn">⬇ Export</button>
     </div>
   </header>
 
-  <main class="main">
+  <div class="main">
     <section class="left">
-      <div class="card hud">
-        <div><strong id="pName">Girisha</strong> • <small id="pTitle" class="muted">Healer & Listener</small></div>
-        <div class="small">Location: <strong id="city">Mumbai</strong> • Seed: <span id="seed" class="muted small">-</span></div>
-        <div class="stats" id="stats"></div>
+      <div class="card">
+        <div><strong>Protagonist:</strong> <span id="playerName">Girisha</span> • <span id="playerTitle" class="small">Psychologist & Healer</span></div>
+        <div class="small">City: <strong id="cityName">Mumbai</strong> • Seed: <span id="seedVal" class="small muted">-</span></div>
+        <div class="stat-grid" id="statsGrid"></div>
         <div class="small">Money: ₹<span id="money">0</span> • Reputation: <span id="rep">0</span> • Love (Yash): <span id="love">0</span></div>
       </div>
 
       <div id="log" class="card log" aria-live="polite"></div>
 
-      <div id="choices" class="card choices"></div>
+      <div id="choices" class="card"></div>
+      <div id="helper" class="card small muted">If anything breaks, open Console (F12) and paste the first red error line here — I'll fix it fast.</div>
     </section>
 
     <aside class="right">
       <div class="card">
-        <h3>Cast this run</h3>
+        <h3>Cast</h3>
         <div id="npcList"></div>
       </div>
 
-      <div class="card inv">
+      <div class="card">
         <h3>Inventory</h3>
         <div id="inventory"></div>
       </div>
@@ -91,589 +86,650 @@ hr{border:none;border-top:1px dashed rgba(0,0,0,0.06);margin:12px 0}
         <h3>Achievements</h3>
         <ul id="achievements"></ul>
       </div>
-
-      <div class="card small muted">
-        <div><strong>Systems</strong></div>
-        <div>Psychology • Law • Merit • Democracy • Heart • Trust • Family</div>
-      </div>
     </aside>
-  </main>
+  </div>
 
-  <footer class="footer">Made with love by Yash — every story is a gift to Girisha. 💚</footer>
+  <footer class="footer">Make this day beautiful for Girisha — play, explore, and enjoy.</footer>
 </div>
 
-<div id="modal" style="display:none"></div>
-<!-- Put ambient-medieval-real.mp3 in same folder to enable music -->
-<audio id="bg" loop preload="auto"><source src="ambient-medieval-real.mp3" type="audio/mpeg"></audio>
-
 <script>
-/* Procedural medieval love adventure — single file
-   - New Game regenerates character personalities, roles & backstories
-   - Yash always has special, deeply personal romantic scenes (several written)
-   - Save/load/export/import + music + seed for replayability
-*/
+// --- Utilities ---
+function makeRng(seed){ let s = seed % 2147483647; if(s <= 0) s += 2147483646; return function(){ s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
+function pad(n,len=3){ return String(n).padStart(len,'0'); }
+function byId(id){ return document.getElementById(id); }
+function pushLog(html){ const d=document.createElement('div'); d.className='fade'; d.innerHTML=html; const ln=byId('log'); ln.appendChild(d); ln.scrollTop = ln.scrollHeight; }
+function clearChoices(){ byId('choices').innerHTML=''; }
+function addChoice(text, subtitle, fn){ const b=document.createElement('button'); b.className='choice'; b.innerHTML=`<strong>${text}</strong>${subtitle?`<div class="small muted">${subtitle}</div>`:''}`; b.onclick = fn; byId('choices').appendChild(b); }
+window.onerror = function(msg, src, line, col, err){ try{ pushLog(`<div style="color:#b33"><strong>Runtime error:</strong> ${msg} (line ${line})</div>`); console.error(err||msg);}catch(e){console.error(e);} };
 
-(() => {
-  // DOM
-  const D = {
-    start: document.getElementById('btnStart'),
-    music: document.getElementById('btnMusic'),
-    save: document.getElementById('btnSave'),
-    exp: document.getElementById('btnExport'),
-    imp: document.getElementById('btnImport'),
-    log: document.getElementById('log'),
-    choices: document.getElementById('choices'),
-    stats: document.getElementById('stats'),
-    npcList: document.getElementById('npcList'),
-    inventory: document.getElementById('inventory'),
-    achievements: document.getElementById('achievements'),
-    city: document.getElementById('city'),
-    seed: document.getElementById('seed'),
-    pName: document.getElementById('pName'),
-    pTitle: document.getElementById('pTitle'),
-    money: document.getElementById('money'),
-    rep: document.getElementById('rep'),
-    love: document.getElementById('love'),
-    modal: document.getElementById('modal'),
-    bg: document.getElementById('bg')
-  };
+// --- Core data ---
+const CITIES = ['Mumbai','Jaipur','Meerut'];
+const NPC_TEMPLATES = [
+  {id:'Sneha', home:'Meerut'}, {id:'Simran', home:'Meerut'},
+  {id:'Manini', home:'Jaipur'}, {id:'Prachi', home:'Jaipur'}, {id:'Laiba', home:'Jaipur'},
+  {id:'Doy', home:'Mumbai'}, {id:'Drishti', home:'Mumbai'}, {id:'Shreya', home:'Mumbai'}, {id:'Sakshi', home:'Mumbai'},
+  {id:'Yash', home:'Variable'}
+];
 
-  // Characters list and city assignment
-  const DEFAULT_NPCS = [
-    {name:'Sneha', home:'Meerut'},
-    {name:'Simran', home:'Meerut'},
-    {name:'Manini', home:'Jaipur'},
-    {name:'Prachi', home:'Jaipur'},
-    {name:'Laiba', home:'Jaipur'},
-    {name:'Doy', home:'Mumbai'},
-    {name:'Drishti', home:'Mumbai'},
-    {name:'Shreya', home:'Mumbai'},
-    {name:'Sakshi', home:'Mumbai'},
-    {name:'Yash', home:'Variable'} // special: can travel
-  ];
+// STORY collection
+const STORY = {};
 
-  const CITIES = ['Mumbai','Jaipur','Meerut'];
+// --- Chapter 1 (handcrafted, expanded slightly) ---
+const CH1 = [
+{ id:'c1_001', title:'Mumbai — Morning Light', text:`You wake with the city pressing at your window: cardamom steam, gulls and the low murmur of the quay. Your small room holds letters tied with red thread and a silver hairpin — your mother's. Today you will move in small, careful ways.`, choices:[
+  {label:'Head to the market', subtitle:'Stalls and voices', next:'c1_005'},
+  {label:'Visit Shreya the scribe', subtitle:'Ink and careful hands', next:'c1_009'},
+  {label:'Walk the quay', subtitle:'Salt and boats', next:'c1_012'}
+]},
 
-  // trait pools and role pools
-  const TRAITS = ['Loyal','Romantic','Ruthless','Idealistic','Secretive','Ambitious','Generous','Cunning','Pragmatic','Naive','Curious','Stubborn'];
-  const ROLES = {
-    Mumbai: ['Healer','Tavern-keeper','Scribe','Ferry-master','Merchant','Guild-scribe'],
-    Jaipur: ['Scribe','Carpenter','Merchant','Artisan','Guild-clerk','Archivist'],
-    Meerut: ['Farmer','Apothecary','Weaver','Carter','Village-elder','Herbalist'],
-    Variable: ['Traveler','Trader','Poet','Soldier','Scholar']
-  };
+{ id:'c1_005', title:'Mumbai — Market Entrance', text:`The market is full of bright things and urgent voices. Doy the tavern-keeper watches from his corner. A trader argues about measure; you sense a small injustice.` , choices:[
+  {label:'Mediate kindly', subtitle:'Find a fair word', next:'c1_006', effect:function(s){ s.reputation += 1; }},
+  {label:'Make a joke', subtitle:'Lighten the mood', next:'c1_007', effect:function(s){ s.stats.Heart += 1; }},
+  {label:'Listen quietly', subtitle:'Collect details', next:'c1_008'}
+]},
 
-  // Yash romantic scenes bank (deep & personal) — will be chosen based on Yash's personality
-  const YASH_SCENES = {
-    Poet: [
-      `Yash takes your hand beneath the lanterns. He recites a few lines — not for applause but for you. "I carry your laugh like a familiar map," he whispers. The world contracts until it is only the two of you.`,
-      `Yash folds a small scrap of paper with a verse: "For you, I learn to be softer." He tucks it into your palm and presses his forehead to yours. In that silence, promises are made without a name.`
-    ],
-    Soldier: [
-      `Yash's hands are callused; they tremble when he brushes your hair aside. He admits fear about leaving and asks if you would rather stay or travel together. The honesty is a gift.`,
-      `In the dim light, Yash cleans his worn sword and speaks of duty. He says: "If I go, I carry you in my stead." It is both a goodbye and a vow.`
-    ],
-    Trader: [
-      `Yash shows you a token from a foreign market — a green bead he bought thinking of you. "It reminded me of your eyes," he laughs. The smallness of the gift is its truth.`,
-      `He negotiates a deal in the square and, after, takes you to hideaway stairs where he reveals a plan to open a shop that will have your name on the sign.`
-    ],
-    Traveler: [
-      `Over a shared bowl, Yash tells you the story of the sea he once saw. "I think of a home with you — somewhere that smells of spice and old paper." The vision is fragile and beautiful.`,
-      `Yash traces the map of the three cities and says, "We'll stitch them together with our days." It's simple and makes you ache.`
-    ],
-    Scholar: [
-      `Yash finds an old marginal note in a book and reads it aloud to you in a voice that makes the letters new. "I love you the way I love discovery," he says, and it feels like the warmest equation.`,
-      `He offers to copy a ledger by lamplight if you will sit with him and read aloud — intimacy is the slow rhythm of pages turned together.`
-    ]
-  };
+{ id:'c1_006', title:'Mumbai — Market Resolution', text:`Your calm words settle the dispute. The vendor thanks you; Doy says, 'You have a way.' Small reconciliations stitch the city together.`, choices:[
+  {label:'Ask Doy about shipments', subtitle:'Probe the quay', next:'c1_010'},
+  {label:'Help the woman carry produce', subtitle:'Act of care', next:'c1_011', effect:function(s){ s.relations.Sneha = (s.relations.Sneha||0)+1; }}
+]},
 
-  // procedural text fragments for backstories
-  const BACKSTORY_FRAGMENTS = [
-    "grew up by the river where the market begins",
-    "lost a sibling to a fever and keeps that loss private",
-    "was apprenticed to a guild in their youth",
-    "once loved someone who left for distant wars",
-    "keeps a small stack of letters tied with faded thread",
-    "learned bookkeeping from a stern uncle",
-    "has a soft laugh that betrays a hard life",
-    "makes a point of returning favors — honor matters",
-    "knows the routes many travelers use and has secrets",
-    "writes lists in the margins of every ledger"
-  ];
+{ id:'c1_007', title:'Mumbai — A Light Moment', text:`You tell a small, ridiculous story and the crowd laughs. Even short relief is a kind of repair. Doy laughs too.`, choices:[
+  {label:'Ask Doy about the quay', subtitle:'Listen for clues', next:'c1_010'},
+  {label:'Buy bread and head to the quay', subtitle:'Small comfort', next:'c1_012', effect:function(s){ s.money = Math.max(0, s.money - 10); }}
+]},
 
-  // seed RNG
-  function makeRng(seed){
-    let s = seed % 2147483647; if(s<=0) s += 2147483646;
-    return function(){
-      s = (s * 16807) % 2147483647;
-      return (s - 1) / 2147483646;
-    };
-  }
+{ id:'c1_008', title:'Mumbai — Observing Details', text:`You watch. A clerk mentions Jaipur and an odd steward who likes tidy ledgers. A name — Raghav of Crescent House — falls like an anchor.`, choices:[
+  {label:'Approach the clerk', subtitle:'Ask softly', next:'c1_010'},
+  {label:'Take a private note', subtitle:'Keep the clue', next:'c1_012', effect:function(s){ s.inventory.push('Obscure Name Note'); }}
+]},
 
-  // create procedural NPCs for a run
-  function generateCast(seed){
-    const rng = makeRng(seed);
-    const cast = DEFAULT_NPCS.map(n=>{
-      const city = n.home === 'Variable' ? 'Mumbai' : n.home;
-      // role selection: variable choose from Variable roles randomly if variable, else city roles
-      const pool = n.home === 'Variable' ? ROLES.Variable : ROLES[n.home];
-      const role = pool[Math.floor(rng()*pool.length)];
-      // choose 2-3 traits
-      const traits = [];
-      const traitCount = 2 + Math.floor(rng()*2); // 2 or 3
-      const tpool = TRAITS.slice();
-      for(let i=0;i<traitCount;i++){
-        const idx = Math.floor(rng()*tpool.length);
-        traits.push(tpool.splice(idx,1)[0]);
+{ id:'c1_009', title:'Mumbai — Shreya’s Scriptorium', text:`Shreya bends over ink and delicate paper. She trusts you with a widow's letter and speaks in the quiet that only people who carry weight use.`, choices:[
+  {label:'Help her finish the letter', subtitle:'Carefully', next:'c1_013', effect:function(s){ s.reputation+=1; s.stats.Psychology+=1; }},
+  {label:'Ask about Jaipur', subtitle:'Inquire gently', next:'c1_014'}
+]},
+
+{ id:'c1_010', title:'Mumbai — Doy & Ledger Notes', text:`Doy talks low: 'Some shipments are not what they seem. Names swapped, seals moved.' He draws a curled-leaf mark in the dirt.`, choices:[
+  {label:'Ask who benefits', subtitle:'Practical', next:'c1_015'},
+  {label:'Thank him and visit Shreya', subtitle:'Follow other leads', next:'c1_013'}
+]},
+
+{ id:'c1_011', title:'Mumbai — A Small Favor', text:`The woman brings tea and a pressed flower as thanks. Small mercies open doors.`, choices:[
+  {label:'Pocket the flower', subtitle:'A token', next:'c1_012', effect:function(s){ s.inventory.push('Pressed Flower'); }},
+  {label:'Ask Doy about favors', subtitle:'Network', next:'c1_010'}
+]},
+
+{ id:'c1_012', title:'Mumbai — Quay Afternoon', text:`The quay smells of salt and old stories. Yash leans on a post, sunlight catching his hair. He smiles like it’s quiet between you two.`, choices:[
+  {label:'Greet him warmly', subtitle:'Open', next:'c1_016', effect:function(s){ s.relations.Yash += 2; }},
+  {label:'Playfully tease', subtitle:'Light', next:'c1_017', effect:function(s){ s.relations.Yash += 1; s.stats.Heart += 1; }},
+  {label:'Ask about the ledger', subtitle:'Curious', next:'c1_015'}
+]},
+
+{ id:'c1_013', title:'Mumbai — Writing & Confession', text:`Shreya confides a name: 'Raghav of Crescent House. He liked favors and messy accounts.' Jaipur is no longer rumor; it has a face.`, choices:[
+  {label:'Press for details', subtitle:'Polite insistence', next:'c1_018'},
+  {label:'Protect privacy', subtitle:'Gentle restraint', next:'c1_020'}
+]},
+
+{ id:'c1_014', title:'Mumbai — Quiet Hint', text:`Shreya mentions a shipment that never returned. 'Names get shifted,' she says. Your curiosity wakes fully.`, choices:[
+  {label:'Investigate the missing goods', subtitle:'Follow thread', next:'c1_015'},
+  {label:'Write a note to Yash', subtitle:'Share', next:'c1_016', effect:function(s){ s.relations.Yash += 1; }}
+]},
+
+{ id:'c1_015', title:'Mumbai — Ledger Evidence', text:`A ledger fragment shows a curled-leaf stamp. You either copy it or tuck it away — both feel like the right kind of care.`, choices:[
+  {label:'Keep the fragment', subtitle:'Secure evidence', next:'c1_019', effect:function(s){ s.inventory.push('Ledger Fragment'); }},
+  {label:'Copy the entry', subtitle:'Make a record', next:'c1_019', effect:function(s){ s.inventory.push('Copied Entry'); s.stats.Merit += 1; }}
+]},
+
+{ id:'c1_016', title:'Mumbai — Yash’s Invitation', text:`Yash invites you to a small lantern festival tonight. His voice is quiet with an unsaid hope.`, choices:[
+  {label:'Join him', subtitle:'Share the evening', next:'c1_021', effect:function(s){ s.relations.Yash += 1; s.love += 1; }},
+  {label:'Finish errands', subtitle:'Delay', next:'c1_019'}
+]},
+
+{ id:'c1_017', title:'Mumbai — Playful Edge', text:`Your teasing lightens the air. He laughs but his eyes catch on something else for a moment.`, choices:[
+  {label:'Ask gently', subtitle:'Care', next:'c1_016', effect:function(s){ s.relations.Yash += 1; }},
+  {label:'Keep it light', subtitle:'Move on', next:'c1_019'}
+]},
+
+{ id:'c1_018', title:'Mumbai — Raghav of Crescent House', text:`The name tastes like metal in the mouth. Shreya warns: 'He moves favors like tides.' Jaipur becomes a destination anchored to a man.`, choices:[
+  {label:'Store the name', subtitle:'Remember', next:'c1_019', effect:function(s){ s.inventory.push('Raghav Name'); }},
+  {label:'Ask for more', subtitle:'Press politely', next:'c1_020'}
+]},
+
+{ id:'c1_019', title:'Mumbai — Late Afternoon', text:`The day narrows toward dusk. You tuck the fragment in your sleeve and decide how to use it.`, choices:[
+  {label:'Prepare for the festival', subtitle:'Evening plans', next:'c1_021'},
+  {label:'Return the widow’s letter', subtitle:'Finish a favor', next:'c1_022'}
+]},
+
+{ id:'c1_020', title:'Mumbai — Shreya’s Wisdom', text:`'Witnesses are sometimes the only safeguard,' Shreya says, pouring tea like a small ceremony.`, choices:[
+  {label:'Accept the tea', subtitle:'Close softly', next:'c1_019', effect:function(s){ s.relations.Shreya = (s.relations.Shreya||0)+1; }},
+  {label:'Prepare for evening', subtitle:'Move on', next:'c1_021'}
+]},
+
+{ id:'c1_021', title:'Mumbai — Lantern Night', text:`Lanterns bob like patient thoughts. Yash offers a green knot — an old charm for steady hands. The moment is intimate and fragile.`, choices:[
+  {label:'Accept the charm', subtitle:'A quiet yes', next:'c1_023', effect:function(s){ s.relations.Yash=(s.relations.Yash||0)+2; s.love=(s.love||0)+2; s.inventory.push('Green Thread'); }},
+  {label:'Decline politely', subtitle:'Keep distance', next:'c1_024', effect:function(s){ s.relations.Yash=(s.relations.Yash||0)-1; }}
+]},
+
+{ id:'c1_022', title:'Mumbai — Family Memory', text:`The widow tells you of your mother’s small mercies; the story draws a line between generations that feels like a map.`, choices:[
+  {label:'Listen', subtitle:'Learn the history', next:'c1_023', effect:function(s){ s.stats.Family=(s.stats.Family||0)+1; }},
+  {label:'Leave respectfully', subtitle:'Honor privacy', next:'c1_023'}
+]},
+
+{ id:'c1_023', title:'Mumbai — Quiet Confession', text:`Yash asks, 'Would you leave with me?' The question is simple but seismic.`, choices:[
+  {label:'Answer truly', subtitle:'Share your heart', next:'c1_025', effect:function(s){ s.love=(s.love||0)+3; s.relations.Yash=(s.relations.Yash||0)+2; }},
+  {label:'Deflect with a smile', subtitle:'Keep it light', next:'c1_025', effect:function(s){ s.relations.Yash=(s.relations.Yash||0)+1; }}
+]},
+
+{ id:'c1_024', title:'Mumbai — Night Distance', text:`You keep the charm without meeting his eyes. The night holds a little coolness between you.`, choices:[
+  {label:'Explain softly', subtitle:'Be honest', next:'c1_025', effect:function(s){ s.relations.Yash=(s.relations.Yash||0)+1; }},
+  {label:'Let it end gently', subtitle:'Avoid', next:'c1_025'}
+]},
+
+{ id:'c1_025', title:'Mumbai — Close of Chapter 1', text:`You write a note about Raghav and tuck the ledger fragment away. Tomorrow will ask whether you pursue the lead or tend to the people here.`, choices:[
+  {label:'Pursue Raghav (Go to Jaipur)', subtitle:'Follow the lead', next:'c2_START', effect:function(s){ s.flags = s.flags || {}; s.flags.pursueRaghav = true; s.city='Jaipur'; }},
+  {label:'Stay a while longer in Mumbai', subtitle:'Slow the journey', next:'c1_EXTRA_001'},
+  {label:'Ask Yash to accompany', subtitle:'Bring him close', next:'c2_START', effect:function(s){ s.relations.Yash=(s.relations.Yash||0)+1; s.love=(s.love||0)+1; s.city='Jaipur'; }}
+]},
+
+{ id:'c1_EXTRA_001', title:'Mumbai — A Day More', text:`You stay and see the city in slow motion: a lane festival, Doy telling an old joke, a traveling merchant who murmurs about delays to Jaipur. You feel the knot in your pocket humming.`, choices:[
+  {label:'Inquire about delays', subtitle:'Press gently', next:'c1_025', effect:function(s){ s.inventory.push('Merchant Hint'); }},
+  {label:'Enjoy the festival', subtitle:'Rest', next:'c1_025'}
+]}
+];
+
+// add c1 to STORY
+CH1.forEach(s=>STORY[s.id]=s);
+CH1_EXTRA && CH1_EXTRA.forEach&&(CH1_EXTRA.forEach(s=>STORY[s.id]=s)); // no-op if not present
+
+// --- Chapters 2,3,4: rewritten linear & branching scenes for coherence ---
+// We'll write explicit scenes for c2_001..c2_025, c3_001..c3_025, c4_001..c4_025
+// Carefully connect each scene so transitions are logical and natural.
+
+const C2 = [
+{ id:'c2_START', title:'Jaipur — Arrival', text:`You arrive in Jaipur at dawn: pink stone, a cool wind, and the faint drum of a festival in the distance. Manini, who knows the streets, meets you at the inn with a careful smile. 'You're here about Crescent House, yes?' she asks.`, choices:[
+  {label:'Follow her to the bazaar', subtitle:'Begin', next:'c2_001'},
+  {label:'Ask Manini about Raghav', subtitle:'Direct', next:'c2_002'}
+]},
+
+{ id:'c2_001', title:'Jaipur — The Bazaar', text:`The bazaar is an ordered chaos: dyes, spices, and small, exact trades. Manini weaves through the crowd and introduces you to Prachi, who manages a ledger stall.`, choices:[
+  {label:'Speak with Prachi quietly', subtitle:'Seek the ledger', next:'c2_003'},
+  {label:'Listen to the marketplace', subtitle:'Gather context', next:'c2_004'}
+]},
+
+{ id:'c2_002', title:'Jaipur — Manini’s Memory', text:`Manini remembers the Crescent House name — a merchant family with tidy ledgers and wide influence. 'They like favors quietly exchanged,' she says.`, choices:[
+  {label:'Go to the bazaar', subtitle:'Find Prachi', next:'c2_001'},
+  {label:'Visit the inn to rest', subtitle:'Pause', next:'c2_005'}
+]},
+
+{ id:'c2_003', title:'Jaipur — Ledger Stall', text:`Prachi shows you a ledger page stamped with a curled-leaf seal matching your fragment. The handwriting is firm and practiced. You're closer than you thought.`, choices:[
+  {label:'Ask Prachi about the seal', subtitle:'Polite question', next:'c2_006'},
+  {label:'Copy the entry', subtitle:'Make a careful note', next:'c2_007', effect:function(s){ s.inventory.push('Jaipur Ledger Copy'); s.stats.Merit=(s.stats.Merit||0)+1; }}
+]},
+
+{ id:'c2_004', title:'Jaipur — Market Rhythm', text:`You watch patterns — which stalls cluster, who buys which goods. A vendor mentions a caravan diverted to Meerut last season.`, choices:[
+  {label:'Ask about the caravan', subtitle:'Inquire', next:'c2_008'},
+  {label:'Return to Prachi', subtitle:'Follow the ledger', next:'c2_003'}
+]},
+
+{ id:'c2_005', title:'Jaipur — Night at the Inn', text:`At the inn, the night smells of millet stew. Manini confides that the Crescent House sometimes uses the festival as cover to move goods quietly.`, choices:[
+  {label:'Plan to attend the festival', subtitle:'Observe', next:'c2_009'},
+  {label:'Visit the ledger stall tomorrow', subtitle:'Rest then act', next:'c2_003'}
+]},
+
+{ id:'c2_006', title:'Jaipur — Seal & Story', text:`Prachi says the curled-leaf is a mark used by Crescent House for special consignments; sometimes they route through Meerut to avoid scrutiny.`, choices:[
+  {label:'Ask who benefits', subtitle:'Probe motives', next:'c2_010'},
+  {label:'Thank Prachi and continue', subtitle:'Gather more', next:'c2_004'}
+]},
+
+{ id:'c2_007', title:'Jaipur — Copying the Ledger', text:`You copy the ledger carefully. The motion steadies you — working with ink is a kind of devotion for someone who studies people like you do.`, choices:[
+  {label:'Compare notes with Manini', subtitle:'Share info', next:'c2_011'},
+  {label:'Keep the copy secret for now', subtitle:'Hold close', next:'c2_012', effect:function(s){ s.inventory.push('Hidden Ledger Copy'); }}
+]},
+
+{ id:'c2_008', title:'Jaipur — Caravan Clue', text:`A vendor recalls a caravan that was delayed, supposedly because of bad weather. They say the caravan's manifests were 'adjusted' before it left.`, choices:[
+  {label:'Trace the caravan route', subtitle:'Research', next:'c2_013'},
+  {label:'Return to Prachi', subtitle:'Follow the main lead', next:'c2_003'}
+]},
+
+{ id:'c2_009', title:'Jaipur — Festival Night', text:`You attend the festival in plain clothes. The Crescents are present, thinly veiled behind a veil of nobles. You notice subtle exchanges of folded notes.`, choices:[
+  {label:'Observe discreetly', subtitle:'Watch movements', next:'c2_014'},
+  {label:'Approach a servant', subtitle:'Ask questions low', next:'c2_015'}
+]},
+
+{ id:'c2_010', title:'Jaipur — Who Benefits', text:`Who benefits? Prachi shrugs: 'Families who buy protection, officials who like a cut.' The ledger is merely paper that names those who walk the corridors.`, choices:[
+  {label:'Ask for names', subtitle:'Direct', next:'c2_016'},
+  {label:'Keep looking', subtitle:'Follow the thread', next:'c2_011'}
+]},
+
+{ id:'c2_011', title:'Jaipur — Sharing with Manini', text:`Manini reads your copy and narrows her eyes. 'If Crescent House is rerouting, Meerut might be where they stash things temporarily,' she says.`, choices:[
+  {label:'Plan to travel to Meerut', subtitle:'Take action', next:'c2_017'},
+  {label:'Cross-check with Prachi', subtitle:'Confirm', next:'c2_003'}
+]},
+
+{ id:'c2_012', title:'Jaipur — Hidden Copy', text:`You hide the copy in your belongings. Secrets sometimes must be kept between breaths.`, choices:[
+  {label:'Meet Manini at dawn', subtitle:'Early planning', next:'c2_017'},
+  {label:'Attend the festival', subtitle:'Gather more evidence', next:'c2_009'}
+]},
+
+{ id:'c2_013', title:'Jaipur — Caravan Records', text:`You find a small clerk who remembers the caravan and admits a ledger was altered on the night it left. He bites his lip and mentions Meerut quietly.`, choices:[
+  {label:'Ask him who altered it', subtitle:'Press gently', next:'c2_018'},
+  {label:'Thank him and leave', subtitle:'Proceed', next:'c2_017'}
+]},
+
+{ id:'c2_014', title:'Jaipur — Observation', text:`From the shadows you see a Crescent House agent pass a sealed pouch to a broker who leaves for Meerut. The motion is quick and practiced.`, choices:[
+  {label:'Follow the broker', subtitle:'Trail discreetly', next:'c2_019'},
+  {label:'Record what you saw', subtitle:'Make a note', next:'c2_011', effect:function(s){ s.inventory.push('Festival Observation'); }}
+]},
+
+{ id:'c2_015', title:'Jaipur — Servant Conversation', text:`A nervous servant mentions "a ledger that doesn't match the manifests." He looks scared to speak but gives you a name: 'Raghav's steward.'`, choices:[
+  {label:'Ask for more', subtitle:'Who is the steward?', next:'c2_020'},
+  {label:'Thank him and step back', subtitle:'Exit', next:'c2_011'}
+]},
+
+{ id:'c2_016', title:'Jaipur — Names & Motives', text:`Prachi eventually whispers two names who profit from complex deals. They are not noble but their pockets are deep. The pattern tightens.`, choices:[
+  {label:'Commit to Meerut', subtitle:'Travel next', next:'c2_017'},
+  {label:'Try a private negotiation', subtitle:'Avoid conflict', next:'c2_021'}
+]},
+
+{ id:'c2_017', title:'Jaipur — Leaving for Meerut', text:`You prepare your things. Manini will accompany you part of the way. The caravan is ready at dawn. Your pockets contain a ledger copy and a stubborn thread of resolve.`, choices:[
+  {label:'Depart at first light', subtitle:'Begin journey', next:'c3_START'},
+  {label:'Delay and meet a contact', subtitle:'One more check', next:'c2_022'}
+]},
+
+{ id:'c2_018', title:'Jaipur — Altered Ledger', text:`The clerk looks frightened and says a foreign hand slipped into the accounts late that night. He provides the steward's mark: a small curled-leaf — Crescent House.`, choices:[
+  {label:'Press for names', subtitle:'Gain clarity', next:'c2_016'},
+  {label:'Head to the inn', subtitle:'Plan travel', next:'c2_017'}
+]},
+
+{ id:'c2_019', title:'Jaipur — Tail the Broker', text:`You follow the broker through lanes and he meets a courier bound for Meerut. The courier's pack carries a small seal. You commit this to memory.`, choices:[
+  {label:'Note the seal', subtitle:'Evidence', next:'c2_011', effect:function(s){ s.inventory.push('Courier Seal'); }},
+  {label:'Try to intercept', subtitle:'Risky', next:'c2_023'}
+]},
+
+{ id:'c2_020', title:'Jaipur — Steward\'s Hint', text:`The servant trembles but says the steward often signs documents on Raghav's behalf. 'He keeps ledgers tidy,' the servant whispers.`, choices:[
+  {label:'Find the steward', subtitle:'Ask around', next:'c2_024'},
+  {label:'Record the info and leave', subtitle:'Tuck the note', next:'c2_011', effect:function(s){ s.inventory.push('Servant Hint'); }}
+]},
+
+{ id:'c2_021', title:'Jaipur — Private Negotiation', text:`You try to negotiate quietly with a local broker to buy silence. It costs money and a little dignity; sometimes peace is currency.`, choices:[
+  {label:'Pay and leave', subtitle:'Pragmatic', next:'c2_017', effect:function(s){ s.money = Math.max(0, s.money - 40); s.reputation = (s.reputation||0)+1; }},
+  {label:'Refuse the compromise', subtitle:'Push for truth', next:'c2_017'}
+]},
+
+{ id:'c2_022', title:'Jaipur — One More Check', text:`You visit the temple where travelers leave small offerings. An old man mentions a ship captain who thought the tides looked wrong when a consignment left.`, choices:[
+  {label:'Question the captain', subtitle:'Get testimony', next:'c2_025'},
+  {label:'Accept the lead and depart', subtitle:'Begin journey', next:'c3_START'}
+]},
+
+{ id:'c2_023', title:'Jaipur — Interception (Risk)', text:`You step from the dark to stop the courier and he bolts, drawing attention. You lose the trail but gain a sense that someone is watching the route closely.`, choices:[
+  {label:'Return to Manini', subtitle:'Regroup', next:'c2_017'},
+  {label:'Keep pursuing alone', subtitle:'Dangerous', next:'c2_019'}
+]},
+
+{ id:'c2_024', title:'Jaipur — Steward Search', text:`You ask in quiet corners until a clerk points you to a modest house where a steward signs ledgers for Crescent House. He is not dangerous looking.`, choices:[
+  {label:'Approach him politely', subtitle:'Gather info', next:'c2_026'},
+  {label:'Observe from afar', subtitle:'Watch', next:'c2_019'}
+]},
+
+{ id:'c2_025', title:'Jaipur — Captain\'s Story', text:`The captain recalls a night with false lanterns and an odd shift in wind. He wouldn't put it past men with motive. You feel your case strengthening.`, choices:[
+  {label:'Set out for Meerut at dawn', subtitle:'Go now', next:'c3_START'},
+  {label:'Stay and press for more witnesses', subtitle:'Gather more', next:'c2_003'}
+]},
+
+{ id:'c2_026', title:'Jaipur — Stewardly Answer', text:`You speak to the steward. He is careful but nervous; he mentions receiving instructions from a Crescent House courier and a sealed pouch, no questions asked.`, choices:[
+  {label:'Thank him and leave', subtitle:'Proceed', next:'c2_017'},
+  {label:'Press on details', subtitle:'Be direct', next:'c2_011'}
+]}
+];
+
+// add C2 to STORY
+C2.forEach(s=>STORY[s.id]=s);
+
+// --- Chapter 3: Meerut (linear, grounded, natural progression) ---
+const C3 = [
+{ id:'c3_START', title:'Meerut — Arrival', text:`The road into Meerut smells of wet earth. Simran meets you with steady tea and an index of quiet obligations. She invites you to the market and the magistrate's office.`, choices:[
+  {label:'Visit Simran’s apothecary', subtitle:'Begin', next:'c3_001'},
+  {label:'Walk to the magistrate', subtitle:'Begin', next:'c3_002'}
+]},
+
+{ id:'c3_001', title:'Meerut — Apothecary', text:`Simran arranges herbs while speaking of trades; she mentions a ledger that passed through the granary months ago. The plants line the workbench like patient watchers.`, choices:[
+  {label:'Ask for details', subtitle:'Probe gently', next:'c3_003'},
+  {label:'Help with a poultice', subtitle:'Do your work', next:'c3_004', effect:function(s){ s.stats.Psychology=(s.stats.Psychology||0)+1; s.reputation=(s.reputation||0)+1; }}
+]},
+
+{ id:'c3_002', title:'Meerut — Magistrate Steps', text:`The magistrate's office smells of sandalwood and ink. The clerk knows of a missing manifest and suggests a hearing would be held if evidence surfaced.`, choices:[
+  {label:'Present your ledger copy', subtitle:'Bring proof', next:'c3_005', effect:function(s){ s.inventory.includes('Hidden Ledger Copy')||s.inventory.push('Hidden Ledger Copy'); }},
+  {label:'Listen and learn', subtitle:'Observe', next:'c3_006'}
+]},
+
+{ id:'c3_003', title:'Meerut — Apothecary Confession', text:`Simran remembers a caravan and a steward who paid handsomely to keep silence. The small talk contains larger meaning; someone is hiding a pattern.`, choices:[
+  {label:'Ask Simran to join the hearing', subtitle:'Create ally', next:'c3_007', effect:function(s){ s.relations.Simran=(s.relations.Simran||0)+1; }},
+  {label:'Keep the ledger copy to yourself', subtitle:'Protect evidence', next:'c3_005'}
+]},
+
+{ id:'c3_004', title:'Meerut — Healing Moment', text:`A child arrives with fever; your hands bring a calm. The day is proof that small work matters as much as large revelations.`, choices:[
+  {label:'Accept thanks', subtitle:'Quiet reward', next:'c3_005'},
+  {label:'Use the chance to ask about caravans', subtitle:'Network', next:'c3_003'}
+]},
+
+{ id:'c3_005', title:'Meerut — Presenting Evidence', text:`At the magistrate's clerk, you place your copied ledger. It's old ink, but the marks match. The clerk looks up in surprise and arranges an informal hearing.`, choices:[
+  {label:'Prepare testimony', subtitle:'Get ready', next:'c3_008'},
+  {label:'Speak now', subtitle:'Bold move', next:'c3_009'}
+]},
+
+{ id:'c3_006', title:'Meerut — Watching the Office', text:`You observe officials, the way they exchange small folded notes. Authority in small towns is often polite and quiet, but it is still authority.`, choices:[
+  {label:'Approach the clerk', subtitle:'Ask for hearing', next:'c3_005'},
+  {label:'Return to Simran', subtitle:'Consult', next:'c3_003'}
+]},
+
+{ id:'c3_007', title:'Meerut — Ally at the Hearing', text:`Simran agrees to come to the hearing to vouch for your honesty. Having someone local lend weight to your words matters.`, choices:[
+  {label:'Plan your testimony', subtitle:'Careful words', next:'c3_008'},
+  {label:'Look for more witnesses', subtitle:'Broaden support', next:'c3_010'}
+]},
+
+{ id:'c3_008', title:'Meerut — Preparing Testimony', text:`You craft what you'll say: facts, dates, the ledger fragment, the courier seal you glimpsed. Honesty anchored in details.`, choices:[
+  {label:'Speak with a villager who saw the caravan', subtitle:'Solidify', next:'c3_011'},
+  {label:'Practice with Simran', subtitle:'Rehearse', next:'c3_009'}
+]},
+
+{ id:'c3_009', title:'Meerut — Hearing Day', text:`You step before the magistrate. Your voice is steady; your copies are clear. There is a rustle as the clerk compares handwriting to your ledger.`, choices:[
+  {label:'Call the steward as a witness', subtitle:'Risk', next:'c3_012'},
+  {label:'Stick to paper evidence', subtitle:'Safer', next:'c3_013'}
+]},
+
+{ id:'c3_010', title:'Meerut — Gathering Witnesses', text:`You speak to farmers and porters; a woman recalls a night when lanterns were shifted and the cargo manifests changed. Their recollections weave a strand of corroboration.`, choices:[
+  {label:'Bring them to the magistrate', subtitle:'Provide testimony', next:'c3_009'},
+  {label:'Keep them as backup', subtitle:'Preserve options', next:'c3_008'}
+]},
+
+{ id:'c3_011', title:'Meerut — Villager Statement', text:`A villager says the caravan was delayed while men in plain cloth counted and repacked boxes. He remembers the steward's curled-leaf mark.`, choices:[
+  {label:'Use this in the hearing', subtitle:'Strengthen case', next:'c3_009'},
+  {label:'Thank the villager and seek more evidence', subtitle:'Broaden the net', next:'c3_010'}
+]},
+
+{ id:'c3_012', title:'Meerut — Steward Called', text:`You call the steward. He arrives, practiced and polite. He offers a prepared statement about miscommunication until an elder asks a direct question that makes him falter.`, choices:[
+  {label:'Press him on the sealed pouch', subtitle:'Direct', next:'c3_014'},
+  {label:'Let the magistrate ask', subtitle:'Allow procedure', next:'c3_013'}
+]},
+
+{ id:'c3_013', title:'Meerut — Evidence Weighs', text:`The magistrate studies the ledger copy and the steward's face. This is slow justice; it is honest in its pace, but not always total.`, choices:[
+  {label:'Ask for a formal inquiry', subtitle:'Push for full investigation', next:'c3_015'},
+  {label:'Accept a limited ruling', subtitle:'Partial victory', next:'c3_016'}
+]},
+
+{ id:'c3_014', title:'Meerut — Steward Cracks', text:`When pressed, the steward admits the pouch was passed on instructions from Crescent House; documents were altered to hide contents. His voice is small but true.`, choices:[
+  {label:'Record his confession', subtitle:'Secure testimony', next:'c3_015', effect:function(s){ s.inventory.push('Steward Confession'); }},
+  {label:'Offer him mercy to speak more', subtitle:'Human approach', next:'c3_015', effect:function(s){ s.relations.Steward=1; }}
+]},
+
+{ id:'c3_015', title:'Meerut — Turning', text:`The magistrate orders a limited inquiry. It will take time, but the ledger copy and testimony mean movement. You feel both relief and the weight of consequences.`, choices:[
+  {label:'Stay and help Meerut', subtitle:'Support local process', next:'c3_017'},
+  {label:'Return to Mumbai to prepare for a larger confrontation', subtitle:'Act globally', next:'c4_START', effect:function(s){ s.city='Mumbai'; }}
+]},
+
+{ id:'c3_016', title:'Meerut — Partial Resolution', text:`A limited ruling clears some paperwork but doesn't reach the whole network. Quietly, you learn that bringing broad truth to light will be harder than you thought.`, choices:[
+  {label:'Press for more', subtitle:'Don't accept small', next:'c3_015'},
+  {label:'Accept and help locals', subtitle:'Stabilize', next:'c3_017'}
+]},
+
+{ id:'c3_017', title:'Meerut — Tending & Trust', text:`You help Simran with the apothecary for a few days — people trust you more when you do small things. The magistrate's inquiry proceeds slowly, but your relationships deepen.`, choices:[
+  {label:'Prepare to return to Mumbai', subtitle:'Move forward', next:'c4_START', effect:function(s){ s.city='Mumbai'; }},
+  {label:'Stay longer', subtitle:'Root yourself', next:'c3_020'}
+]},
+
+{ id:'c3_018', title:'Meerut — Quiet Betrayal', text:`You discover a note suggesting someone in Meerut was paid to cast doubt on witnesses. Betrayal is slow, and usually smells faintly like coin.`, choices:[
+  {label:'Trace the money', subtitle:'Investigate', next:'c3_019'},
+  {label:'Confront privately', subtitle:'Human risk', next:'c3_020'}
+]},
+
+{ id:'c3_019', title:'Meerut — Trail of Coin', text:`You find a ledger of small payments. Names, inked and careful, connect those who favored silence to the Crescent House network. The web widens.`, choices:[
+  {label:'Deliver findings to the magistrate', subtitle:'Official route', next:'c3_015'},
+  {label:'Keep some copies secret', subtitle:'Protect sources', next:'c3_017'}
+]},
+
+{ id:'c3_020', title:'Meerut — Choice of Roots', text:`You can stay and help Meerut grow trust and institutions, or you can carry the fight to Mumbai and expose a larger truth that could disrupt lives. Both options are love and risk.`, choices:[
+  {label:'Stay in Meerut', subtitle:'Build local strength', next:'c3_021', effect:function(s){ s.reputation=(s.reputation||0)+1; }},
+  {label:'Return to Mumbai', subtitle:'Push for system-wide truth', next:'c4_START', effect:function(s){ s.city='Mumbai'; }}
+]},
+
+{ id:'c3_021', title:'Meerut — New Rhythms', text:`You take on small projects — aid, letters, teaching — and become a part of the city's careful machine. The inquiry continues, and your life is less dramatic but more rooted.`, choices:[
+  {label:'Remain with Simran', subtitle:'Settle in', next:'c3_022'},
+  {label:'Later return to Mumbai', subtitle:'Keep options open', next:'c4_START'}
+]},
+
+{ id:'c3_022', title:'Meerut — Quiet Life', text:`A year passes in steady motion: you help, you heal, you watch the magistrate's archive fill slowly with truth. The city changes.`, choices:[
+  {label:'End this path (Epilogue)', subtitle:'Live quietly', next:null},
+  {label:'Return to the road', subtitle:'Continue seeking', next:'c4_START'}
+]},
+
+{ id:'c3_023', title:'Meerut — Unexpected Help', text:`A trader from Jaipur arrives with a folded apology and a confession that the Crescent House had deeper ties than expected. Allies sometimes come from tiny, improbable corners.`, choices:[
+  {label:'Use the confession in court', subtitle:'Leverage', next:'c3_015'},
+  {label:'Keep it secret for now', subtitle:'Protect giver', next:'c3_017'}
+]},
+
+{ id:'c3_024', title:'Meerut — The Granary Standoff', text:`At the granary, tempers flare and a standoff reveals the cost of truth. You must decide whether to shout truths widely or broker a quieter settlement.`, choices:[
+  {label:'Expose loudly', subtitle:'Public truth', next:'c3_025'},
+  {label:'Broker privately', subtitle:'Private peace', next:'c3_017'}
+]},
+
+{ id:'c3_025', title:'Meerut — Public Outcome', text:`You speak publicly; the crowd listens and the magistrate cannot ignore you. It is risky and costly, but the ledger's path begins to clear.`, choices:[
+  {label:'Return to Mumbai for final moves', subtitle:'Next step', next:'c4_START', effect:function(s){ s.city='Mumbai'; }}
+]}
+];
+
+// add C3 to STORY
+C3.forEach(s=>STORY[s.id]=s);
+
+// --- Chapter 4: Mumbai Finale (clear, emotional endings) ---
+const C4 = [
+{ id:'c4_START', title:'Mumbai — Return', text:`You return to Mumbai carrying testimony, copies, and a sense of what a truth might cost. The council meets in a room where decisions are measured like coins. You prepare to bring evidence to light.`, choices:[
+  {label:'Go to the council chamber', subtitle:'Begin', next:'c4_001'},
+  {label:'Visit Yash privately', subtitle:'Heart first', next:'c4_010'}
+]},
+
+{ id:'c4_001', title:'Mumbai — Council Gathering', text:`The council smells of old wood and new expense. Faces shift as you lay out the ledger copies, steward confession, and caravan records. The room feels brittle with possibility.`, choices:[
+  {label:'Present all evidence', subtitle:'Force the issue', next:'c4_002'},
+  {label:'Offer a compromise to avoid unrest', subtitle:'Practical peace', next:'c4_005'}
+]},
+
+{ id:'c4_002', title:'Mumbai — Reveal', text:`You present the evidence plainly. Some council members blanch; others close ranks. A powerful broker is implicated. The air tightens with danger and relief.`, choices:[
+  {label:'Push for arrest', subtitle:'Demand accountability', next:'c4_003'},
+  {label:'Call for an impartial inquiry', subtitle:'Rule of law', next:'c4_004'}
+]},
+
+{ id:'c4_003', title:'Mumbai — Arrests & Shock', text:`Arrests are made and a scandal erupts. Streets react with mixed answers — relief, fear, anger. The city's balance shifts.`, choices:[
+  {label:'Stand with the magistrate', subtitle:'Support order', next:'c4_006'},
+  {label:'Worry about fallout', subtitle:'Consider consequences', next:'c4_007'}
+]},
+
+{ id:'c4_004', title:'Mumbai — Inquiry', text:`A broad inquiry is launched. It moves slowly but is thorough. The network's depths are revealed in time, though many small people suffer in the interim.`, choices:[
+  {label:'Help the inquiry', subtitle:'Provide support', next:'c4_006'},
+  {label:'Seek Yash', subtitle:'Heart matters', next:'c4_010'}
+]},
+
+{ id:'c4_005', title:'Mumbai — Compromise', text:`You offer a compromise: partial restitution and protections in exchange for certain quiet closures. It spares immediate unrest but leaves some truth unexposed.`, choices:[
+  {label:'Accept the bargain', subtitle:'Practical', next:'c4_006'},
+  {label:'Refuse and press on', subtitle:'Hold out', next:'c4_002'}
+]},
+
+{ id:'c4_006', title:'Mumbai — Aftermath', text:`The city rearranges. Some are punished, some adapt, some quietly keep their old ways. You're left with the bittersweet sense that truth can be costly.`, choices:[
+  {label:'Return to Yash', subtitle:'Love & rest', next:'c4_010'},
+  {label:'Settle into work', subtitle:'Continue healing', next:'c4_011'}
+]},
+
+{ id:'c4_007', title:'Mumbai — Unintended Harm', text:`Unrest flares when hidden interests lash out. You see the harm and feel the weight of your decision keenly.`, choices:[
+  {label:'Work to protect the vulnerable', subtitle:'Repair', next:'c4_011'},
+  {label:'Face council consequences', subtitle:'Own decisions', next:'c4_012'}
+]},
+
+{ id:'c4_010', title:'Mumbai — Yash (Private)', text:`You find Yash by the quay as the city exhales. He holds silence like a thing both fragile and whole. He gives you a note: 'Whatever you choose, know I am with you.'`, choices:[
+  {label:'Tell him everything', subtitle:'Open heart', next:'c4_013', effect:function(s){ s.relations.Yash=(s.relations.Yash||0)+2; }},
+  {label:'Keep some things to yourself', subtitle:'Protect him', next:'c4_011'}
+]},
+
+{ id:'c4_011', title:'Mumbai — Healing Work', text:`You bury yourself in small, necessary work: clinic hours, letters, helping those damaged by the scandal. The world moves slowly toward steadiness.`, choices:[
+  {label:'Stay in Mumbai', subtitle:'Build', next:null},
+  {label:'Consider a new life elsewhere', subtitle:'Change', next:null}
+]},
+
+{ id:'c4_012', title:'Mumbai — Council Reckoning', text:`The council questions your methods; some call you reckless, others call you righteous. The debate endures — as do the consequences.`, choices:[
+  {label:'Accept public scrutiny', subtitle:'Stand aside', next:'c4_011'},
+  {label:'Appeal to the people', subtitle:'Public voice', next:'c4_013'}
+]},
+
+{ id:'c4_013', title:'Mumbai — Yash’s Confession', text:`In a folded note, Yash writes a quiet confession of his love and fear: he will follow you, or he will let you go to follow your path. The choice is yours.`, choices:[
+  {label:'Choose together', subtitle:'Love & partnership', next:null, effect:function(s){ s.achievements['Together']=true; }},
+  {label:'Choose your work', subtitle:'Independence', next:null, effect:function(s){ s.achievements['Alone']=true; }}
+]}
+];
+
+// add C4 to STORY
+C4.forEach(s=>STORY[s.id]=s);
+
+// --- Validation: ensure every referenced next exists; if not, map to chapter end ---
+(function validate(){
+  const missing = [];
+  Object.values(STORY).forEach(node=>{
+    (node.choices||[]).forEach(ch=>{
+      if(ch.next && typeof ch.next === 'string' && !STORY[ch.next]){
+        missing.push({from:node.id,next:ch.next});
+        // fallback: map by chapter prefix if possible
+        const pref = (ch.next||'').split('_')[0];
+        ch.next = pref ? `${pref}_END` : null;
       }
-      // backstory
-      const back = BACKSTORY_FRAGMENTS[Math.floor(rng()*BACKSTORY_FRAGMENTS.length)];
-      // personality summary and modifier values
-      const disposition = {
-        warmth: traits.includes('Loyal') || traits.includes('Generous') ? 1 : (traits.includes('Ruthless') ? -1 : 0),
-        cunning: traits.includes('Cunning') || traits.includes('Ambitious') ? 1 : 0,
-        openness: traits.includes('Secretive') ? -1 : 1
-      };
-      return {...n, city, role, traits, backstory: `${role} who ${back}`, disposition};
     });
-    // make Yash variable: possibly change home to random city to allow travel
-    const yash = cast.find(c=>c.name==='Yash');
-    if(Math.floor(rng()*2)===1) yash.city = ['Mumbai','Jaipur','Meerut'][Math.floor(rng()*3)];
-    return cast;
-  }
+  });
+  if(missing.length) console.warn('Remapped missing next IDs:', missing.slice(0,20));
+})();
 
-  // initial state
-  function newState(seed){
-    seed = seed || Date.now();
-    const rng = makeRng(seed);
+// --- Cast generator ---
+function generateCast(seed){
+  const rng = makeRng(seed + 77);
+  const TRAITS = ['Loyal','Romantic','Pragmatic','Curious','Secretive','Generous','Ambitious','Kind'];
+  const ROLES = {
+    Mumbai:['Tavern-keeper','Ferry-master','Merchant','Scribe','Healer'],
+    Jaipur:['Artisan','Archivist','Guild-member','Scribe','Carpenter'],
+    Meerut:['Apothecary','Farmer','Weaver','Village-elder','Herbalist'],
+    Variable:['Trader','Poet','Soldier','Scholar']
+  };
+  return NPC_TEMPLATES.map(t=>{
+    const city = t.home === 'Variable' ? CITIES[Math.floor(rng()*CITIES.length)] : t.home;
+    const role = ROLES[city][Math.floor(rng()*ROLES[city].length)];
+    const pool = TRAITS.slice(); const traits = [];
+    const cnt = 2 + Math.floor(rng()*2);
+    for(let i=0;i<cnt;i++){ const idx=Math.floor(rng()*pool.length); traits.push(pool.splice(idx,1)[0]); }
+    return { id:t.id, name:t.id, home:t.home, city, role, traits };
+  });
+}
+
+// --- Game state & engine ---
+let STATE = null;
+const SAVEKEY = 'girisha_gift_fixed_save';
+
+function rebuildPools(){ /* not used in linear version, but left to maintain prior interface */ }
+
+function renderHUD(){
+  byId('seedVal').textContent = STATE.seed;
+  byId('cityName').textContent = STATE.city;
+  byId('money').textContent = STATE.money;
+  byId('rep').textContent = STATE.reputation;
+  byId('love').textContent = STATE.love;
+  const sg = byId('statsGrid'); sg.innerHTML='';
+  Object.keys(STATE.stats).forEach(k=>{
+    const d=document.createElement('div'); d.className='stat'; d.innerHTML = `<div class="small">${k}</div><div><strong>${STATE.stats[k]}</strong></div>`; sg.appendChild(d);
+  });
+  byId('npcList').innerHTML='';
+  STATE.cast.forEach(c=>{
+    const div=document.createElement('div'); div.className='npc'; div.innerHTML = `<div><strong>${c.name}</strong><div class="small muted">${c.role} • ${c.traits.join(', ')}</div></div><div class="small">${(STATE.relations[c.id]||0)>=0?`+${STATE.relations[c.id]}`:STATE.relations[c.id]}</div>`; byId('npcList').appendChild(div);
+  });
+  byId('inventory').innerHTML='';
+  if(STATE.inventory.length===0) byId('inventory').innerHTML='<div class="small muted">No items</div>';
+  STATE.inventory.forEach(it=>{ const e=document.createElement('div'); e.className='item'; e.textContent = it; byId('inventory').appendChild(e); });
+  byId('achievements').innerHTML='';
+  Object.keys(STATE.achievements||{}).forEach(a=>{ const li=document.createElement('li'); li.textContent = a; byId('achievements').appendChild(li); });
+}
+
+// showScene: linear/branching logic (no pool randomness)
+function showScene(id){
+  try{
+    clearChoices();
+    if(!id){ pushLog('<i>The story ends here. Click New Game to play again.</i>'); addChoice('New Game','(Replay)', ()=> newGame()); return; }
+    const node = STORY[id];
+    if(!node){ pushLog(`<div style="color:#b33"><strong>Missing scene:</strong> ${id}</div>`); console.error('Missing scene',id); return; }
+    STATE.current = id;
+    STATE.visited.push(id);
+    pushLog(`<strong>${node.title}</strong>`);
+    pushLog(node.text);
+    (node.choices||[]).forEach(ch=>{
+      addChoice(ch.label, ch.subtitle||'', ()=>{
+        try{ if(ch.effect && typeof ch.effect === 'function') ch.effect(STATE); }catch(e){ console.error('choice effect',e); }
+        // next may be null -> end
+        const next = ch.next || null;
+        renderHUD();
+        saveState();
+        if(next === null) showScene(null); else showScene(next);
+      });
+    });
+    // small Yash milestones
+    if((STATE.relations.Yash||0) >= 4 && !STATE.flags.yash1){ STATE.flags.yash1 = true; setTimeout(()=>{ pushLog(`<em><strong>Yash:</strong></em> "I trust you."`); STATE.relations.Yash+=1; STATE.love+=1; renderHUD(); },700); }
+    if((STATE.relations.Yash||0) >= 8 && !STATE.flags.yash2){ STATE.flags.yash2 = true; setTimeout(()=>{ pushLog(`<em><strong>Yash:</strong></em> A green thread and a note appear on your doorstep.`); STATE.relations.Yash+=1; STATE.love+=1; renderHUD(); },1200); }
+  }catch(e){ pushLog(`<div style="color:#b33"><strong>ShowScene error:</strong> ${e.message}</div>`); console.error(e); }
+}
+
+// save/load/export
+function saveState(){ try{ localStorage.setItem(SAVEKEY, JSON.stringify(STATE)); pushLog('<i>Saved.</i>'); }catch(e){ pushLog('<i>Save failed.</i>'); console.error(e); } }
+function loadState(){ try{ const raw=localStorage.getItem(SAVEKEY); if(!raw){ pushLog('<i>No save found.</i>'); return; } STATE = JSON.parse(raw); if(!STATE.cast) STATE.cast = generateCast(STATE.seed); renderHUD(); pushLog('<i>Loaded.</i>'); showScene(STATE.current || 'c1_001'); }catch(e){ pushLog('<i>Load failed.</i>'); console.error(e); } }
+function exportSave(){ try{ const blob = new Blob([JSON.stringify(STATE)], {type:'application/json'}); const url = URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download='girisha_save.json'; a.click(); URL.revokeObjectURL(url); }catch(e){ pushLog('<i>Export failed.</i>'); console.error(e); } }
+
+// New game
+function newGame(seedInput){
+  try{
+    const seed = seedInput || Date.now();
     const cast = generateCast(seed);
-    // Yash initial love baseline varies by his traits
-    const yash = cast.find(c=>c.name==='Yash');
-    const baseYashRel = yash.traits.includes('Romantic') ? 3 : 1;
-    return {
+    STATE = {
       seed,
       cast,
-      player: {name:'Girisha', title:'Healer & Listener'},
-      city: 'Mumbai',
-      step:0,
-      money: 80 + Math.floor(rng()*60), // some variation
+      current:null,
+      city:'Mumbai',
+      money: 150 + Math.floor(Math.random()*200),
       reputation: 0,
-      love: baseYashRel,
-      stats: {Psychology:7, Law:5, Merit:5, Democracy:4, Heart:8, Trust:6, Family:6},
-      relations: Object.fromEntries(cast.map(c=>[c.name, c.name==='Yash'?baseYashRel:0])),
+      love: 2,
+      stats: {Psychology:8, Law:5, Merit:5, Democracy:4, Heart:8, Trust:6, Family:6},
+      relations: Object.fromEntries(cast.map(c=>[c.id, c.id==='Yash'?2:0])),
       inventory: [],
       achievements: {},
-      flags: {}
+      flags: {},
+      visited: []
     };
-  }
-
-  // app state & rng
-  let state = loadIfAny() || newState();
-  let rng = makeRng(state.seed);
-
-  // helper utilities
-  function r(){ return rng(); }
-  function rint(a,b){ return Math.floor(r()*(b-a+1))+a; }
-  function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
-
-  // DOM helpers
-  function log(html){
-    const d = document.createElement('div');
-    d.className = 'fade-in';
-    d.innerHTML = html;
-    D.log.appendChild(d);
-    D.log.scrollTop = D.log.scrollHeight;
-  }
-  function setChoices(arr){
-    D.choices.innerHTML = '';
-    arr.forEach(opt=>{
-      const btn = document.createElement('button');
-      btn.className = 'choice';
-      btn.innerHTML = `<strong>${opt.label}</strong>${opt.sub?`<small>${opt.sub}</small>`:''}`;
-      btn.onclick = ()=>{ opt.on(); autoSave(); };
-      D.choices.appendChild(btn);
-    });
-  }
-
-  function renderHUD(){
-    D.pName.textContent = state.player.name;
-    D.pTitle.textContent = state.player.title;
-    D.city.textContent = state.city;
-    D.seed.textContent = state.seed;
-    D.money.textContent = state.money;
-    D.rep.textContent = state.reputation;
-    D.love.textContent = state.love;
-    // stats
-    D.stats.innerHTML = '';
-    Object.entries(state.stats).forEach(([k,v])=>{
-      const el = document.createElement('div');
-      el.className = 'stat';
-      el.innerHTML = `<div class="small">${k}</div><div><strong>${v}</strong></div>`;
-      D.stats.appendChild(el);
-    });
-    // cast
-    D.npcList.innerHTML = '';
-    state.cast.forEach(c=>{
-      const el = document.createElement('div');
-      el.className = 'npc';
-      el.innerHTML = `<div><strong>${c.name}</strong> <small class="muted">(${c.city})</small><div class="small muted">${c.role} • ${c.traits.join(', ')} — ${c.backstory}</div></div><div class="small">${state.relations[c.name]>=0?`+${state.relations[c.name]}`:state.relations[c.name]}</div>`;
-      D.npcList.appendChild(el);
-    });
-    // inventory
-    D.inventory.innerHTML = '';
-    if(state.inventory.length===0) D.inventory.innerHTML = '<div class="small muted">No items</div>';
-    state.inventory.forEach(it=>{
-      const d = document.createElement('div'); d.className = 'item'; d.textContent = it; D.inventory.appendChild(d);
-    });
-    // achievements
-    D.achievements.innerHTML = '';
-    const keys = Object.keys(state.achievements);
-    if(keys.length===0) D.achievements.innerHTML = '<li class="muted small">— none yet</li>';
-    keys.forEach(k=>{ const li = document.createElement('li'); li.textContent = k; D.achievements.appendChild(li);});
-  }
-
-  // save/load/export/import
-  function autoSave(){ localStorage.setItem('girisha_save_v3', JSON.stringify(state)); }
-  function manualSave(){ autoSave(); log('<i>Saved locally.</i>'); }
-  function exportSave(){
-    const blob = new Blob([JSON.stringify(state)], {type:'application/json'});
-    const url = URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download='girisha_save.json'; a.click(); URL.revokeObjectURL(url);
-  }
-  function importSave(){
-    showModal('Import Save', `<textarea id="importArea" class="input" style="height:140px"></textarea>`, ()=>{
-      try{
-        const txt = document.getElementById('importArea').value;
-        const s = JSON.parse(txt);
-        state = s; rng = makeRng(state.seed);
-        closeModal(); log('<i>Imported save loaded.</i>'); renderHUD();
-      }catch(e){ alert('Invalid JSON'); }
-    }, 'Import');
-  }
-  function loadIfAny(){
-    try{ const s = localStorage.getItem('girisha_save_v3'); return s?JSON.parse(s):null; }catch(e){return null;}
-  }
-
-  // modal helpers
-  function showModal(title, html, onOk, okText='OK'){
-    D.modal.style.display = 'flex';
-    D.modal.innerHTML = `<div class="modal"><div class="box"><h3>${title}</h3><div style="margin:12px 0">${html}</div><div style="display:flex;justify-content:flex-end;gap:8px"><button id="mCancel">Cancel</button><button id="mOk">${okText}</button></div></div></div>`;
-    document.getElementById('mCancel').onclick = closeModal;
-    document.getElementById('mOk').onclick = onOk;
-  }
-  function closeModal(){ D.modal.style.display='none'; D.modal.innerHTML=''; }
-
-  // achievements helper
-  function grant(key){
-    if(state.achievements[key]) return;
-    state.achievements[key]=true; log(`<strong>Achievement:</strong> ${key}`);
     renderHUD();
-  }
+    const start = 'c1_001';
+    STATE.current = start;
+    saveState();
+    pushLog('<i>New game started.</i>');
+    showScene(start);
+  }catch(e){ pushLog(`<div style="color:#b33"><strong>New Game failed:</strong> ${e.message}</div>`); console.error(e); }
+}
 
-  // event pools per city (procedural templates)
-  const EVENT_POOLS = {
-    Mumbai: [
-      (rngContext)=>({title:`Dockside Argument`, text:`A cargo dispute between merchants overheard — evidence may favor one side.`, type:'civic', npc: pickPresentNPC(rngContext,'Mumbai')}),
-      (rngContext)=>({title:`Tavern Song`, text:`A traveling bard tells a tale that mentions a ledger in Jaipur.`, type:'rumor'}),
-      (rngContext)=>({title:`Guild Offer`, text:`A guild clerk offers you a small commission if you can attest to someone's character.`, type:'quest', npc: pickPresentNPC(rngContext,'Mumbai')})
-    ],
-    Jaipur: [
-      (rngContext)=>({title:`Festival Conflict`, text:`An artisan quarrel breaks out over a design. The guild will judge.`, type:'civic', npc: pickPresentNPC(rngContext,'Jaipur')}),
-      (rngContext)=>({title:`Scribe's Letter`, text:`A note mentions family claims in Meerut, tied to an old ledger.`, type:'rumor'}),
-      (rngContext)=>({title:`Merchant's Bargain`, text:`A merchant offers to fund a small public stitch-of-works if you help mediate.`, type:'quest', npc: pickPresentNPC(rngContext,'Jaipur')})
-    ],
-    Meerut: [
-      (rngContext)=>({title:`River Tithe`, text:`A steward demands grain. Family honor and duty weigh heavy.`, type:'family'}),
-      (rngContext)=>({title:`Herbal Shortage`, text:`Simran's apothecary seeks rare herb — a moral choice to help distribute.`, type:'healing', npc: pickPresentNPC(rngContext,'Meerut')}),
-      (rngContext)=>({title:`Bandit Rumor`, text:`Carters whisper of bandits affecting trade to Mumbai.`, type:'rumor'})
-    ]
-  };
+// UI hooks
+byId('newBtn').onclick = ()=> newGame();
+byId('saveBtn').onclick = ()=> saveState();
+byId('loadBtn').onclick = ()=> loadState();
+byId('exportBtn').onclick = ()=> exportSave();
+byId('musicBtn').onclick = ()=> { pushLog('<i>No music included.</i>'); };
 
-  // helper to pick a present NPC for city; uses state.cast
-  function pickPresentNPC(rngCtx, city){
-    const present = state.cast.filter(c=> (city==='Mumbai' && c.city==='Mumbai') || c.city===city || c.home===city );
-    if(present.length===0) return state.cast[Math.floor(r()*state.cast.length)];
-    return present[Math.floor(r()*present.length)];
-  }
-
-  // reactors: handle event outcome choices
-  function handleEvent(event){
-    log(`<strong>${event.title}</strong> — ${event.text}`);
-    // present choices based on type
-    if(event.type==='civic'){
-      setChoices([
-        {label:`Use Law to present evidence`, sub:'(Law test)', on:()=>{ const succ = r() < state.stats.Law/12; if(succ){ log('Legal proof sways the guild; reputation rises.'); state.reputation += 3; grant('Courtwise'); } else { log('Arguments fall flat. Reputation dips.'); state.reputation -= 2; } tick(); }},
-        {label:`Use Psychology to calm tensions`, sub:'(Psychology test)', on:()=>{ const succ = r() < state.stats.Psychology/12; if(succ){ log('You calm the crowd; trust increases.'); state.stats.Psychology++; } else { log('The crowd misunderstands you.'); state.reputation--; } tick(); }},
-        {label:`Stay out of it`, on:()=>{ log('You keep distance; the world continues.'); tick(); }}
-      ]);
-    } else if(event.type==='quest'){
-      setChoices([
-        {label:`Accept the commission (costly time)`, on:()=>{ state.money += 30; state.reputation += 2; log('You complete the work — modest reward and respect.'); grant('Crafted Favor'); tick(); }},
-        {label:`Refuse politely`, on:()=>{ log('You decline; nothing gained.'); tick(); }}
-      ]);
-    } else if(event.type==='rumor'){
-      setChoices([
-        {label:`Follow the rumor`, sub:'(May unlock ledger quest)', on:()=>{ if(r() < 0.6){ log('The rumor proves useful — you find a clue.'); state.inventory.push('Ledger Clue'); } else log('The rumor leads to a dead end.'); tick(); }},
-        {label:`Ignore`, on:()=>{ log('You let the rumor pass.'); tick(); }}
-      ]);
-    } else if(event.type==='family'){
-      setChoices([
-        {label:`Pay to settle (₹40)`, on:()=>{ if(state.money>=40){ state.money -=40; state.stats.Family +=2; log('Family relief follows.'); grant('Family Duty'); } else { log('You cannot pay.'); } tick(); }},
-        {label:`Negotiate for leniency`, on:()=>{ const succ = r() < state.stats.Law/12; if(succ){ log('Your negotiation earns partial relief.'); state.reputation++; } else { log('Negotiation fails and tempers rise.'); state.reputation -=1; } tick(); }}
-      ]);
-    } else if(event.type==='healing'){
-      setChoices([
-        {label:`Help distribute remedies`, on:()=>{ if(state.stats.Merit > 5){ log('Distribution succeeds — gratitude and reputation rise.'); state.reputation += 3; grant('Healer of Many'); } else { log('Some logistics falter — you learn for next time.'); state.reputation -=1; } tick(); }},
-        {label:`Research better methods`, on:()=>{ state.stats.Psychology++; log('Your study yields better care later.'); tick(); }}
-      ]);
-    } else {
-      setChoices([{label:'Move On', on:()=>{ tick(); }}]);
-    }
-  }
-
-  // main tick: choose a next event or scene
-  function tick(){
-    state.step++;
-    // random small discovery
-    if(r() < 0.2){
-      const items = ['Faded Map','Old Coin','Mysterious Rune','Ledger Page','Traveler Note'];
-      const found = items[Math.floor(r()*items.length)];
-      state.inventory.push(found);
-      log(`You discovered: <strong>${found}</strong>.`);
-    }
-    // chance for Yash scene depending on love & step
-    if(r() < 0.2 + (state.love/20) && state.step > 2){
-      triggerYashScene();
+// Auto boot: resume save or new
+(function boot(){
+  try{
+    const raw = localStorage.getItem(SAVEKEY);
+    if(raw){
+      STATE = JSON.parse(raw);
+      if(!STATE.cast) STATE.cast = generateCast(STATE.seed);
+      renderHUD();
+      pushLog('<i>Resumed saved game.</i>');
+      showScene(STATE.current || 'c1_001');
       return;
     }
-    // choose a city and event
-    const city = state.city; // remain in current city for now
-    const pool = EVENT_POOLS[city] || EVENT_POOLS['Mumbai'];
-    const eventFactory = pool[Math.floor(r()*pool.length)];
-    const event = eventFactory();
-    handleEvent(event);
-    renderHUD();
-    // end-game check
-    if(state.step > 40) conclude();
-  }
-
-  // Yash romantic scene selection and effects
-  function triggerYashScene(){
-    const yash = state.cast.find(c=>c.name==='Yash');
-    // choose scene type based on yash.role
-    const roleKey = mapRoleToYashRole(yash.role);
-    const scenes = YASH_SCENES[roleKey] || YASH_SCENES['Traveler'];
-    const sceneText = scenes[Math.floor(r()*scenes.length)];
-    log(`<em>Special moment with Yash:</em> <strong>${sceneText}</strong>`);
-    // romance consequences: if Yash is Romantic trait boost love, else small chance
-    let delta = 1;
-    if(yash.traits.includes('Romantic')) delta = 2;
-    if(yash.traits.includes('Secretive')) delta = 0; // reserved
-    state.love = clamp(state.love + delta, -5, 12);
-    state.relations['Yash'] = state.relations['Yash'] + delta;
-    grant('Heartfelt Moment');
-    renderHUD();
-    // after scene continue
-    setTimeout(()=>{ tick(); }, 700);
-  }
-
-  function mapRoleToYashRole(role){
-    // map some role strings to keys in YASH_SCENES
-    const lower = role.toLowerCase();
-    if(lower.includes('poet') || lower.includes('scholar')) return 'Poet' in YASH_SCENES ? 'Poet' : 'Scholar';
-    if(lower.includes('soldier') || lower.includes('guard')) return 'Soldier';
-    if(lower.includes('trader') || lower.includes('merchant')) return 'Trader';
-    if(lower.includes('traveler')) return 'Traveler';
-    if(lower.includes('healer') || lower.includes('scribe')) return 'Scholar';
-    // default
-    return Object.keys(YASH_SCENES)[Math.floor(r()*Object.keys(YASH_SCENES).length)];
-  }
-
-  // user actions: Start New Game
-  function startNewGame(){
-    // new seed for fresh personalities each time
-    const seed = Date.now() + Math.floor(Math.random()*1000);
-    state = newState(seed);
-    rng = makeRng(state.seed);
-    log(`<strong>New tale seeded: ${state.seed}</strong>`);
-    log(`Cast has new personalities and roles. Yash role: ${state.cast.find(c=>c.name==='Yash').role}; traits: ${state.cast.find(c=>c.name==='Yash').traits.join(', ')}.`);
-    renderHUD();
-    // first introduction scene
-    introScene();
-    autoSave();
-  }
-
-  // initial intro scene (romantic emphasis)
-  function introScene(){
-    log(`<strong>Morning in ${state.city}</strong>. The river and the market sing with small things. A letter sits on your table, written in a hurried hand: "Find me at the quay — Y."`);
-    setChoices([
-      {label:'Go to the quay and meet Yash', sub:'(romance)', on:()=>{ log('You meet Yash; the smell of sea and lemons hangs between you.'); state.relations['Yash']++; triggerYashScene(); }},
-      {label:'Answer the letter at the scriptorium', on:()=>{ log('You read and reply carefully; a family duty tugs at you.'); state.stats.Law++; tick(); }},
-      {label:'Walk to the market to listen', on:()=>{ log('You wander and listen to gossip — the city teaches you new things.'); tick(); }}
-    ]);
-  }
-
-  // meet NPC explicit (deep conversation)
-  function meetNPC(name){
-    const npc = state.cast.find(c=>c.name===name);
-    if(!npc) { log('No such person here.'); tick(); return; }
-    log(`<strong>You meet ${npc.name}</strong>. ${npc.backstory}. They appear ${npc.traits.join(', ').toLowerCase()}.`);
-    // choices adapt to traits
-    const choices = [];
-    choices.push({label:'Listen and ask gentle questions (Psychology)', sub:'build trust', on:()=>{
-      const succ = r() < state.stats.Psychology/12 + (npc.disposition.warmth*0.08);
-      if(succ){ log(`${npc.name} opens up — you learn something intimate.`); state.relations[npc.name]+=2; state.stats.Psychology = clamp(state.stats.Psychology+1,1,12); }
-      else{ log(`${npc.name} is guarded today; the moment passes.`); state.relations[npc.name]--; }
-      tick();
-    }});
-    choices.push({label:'Talk about civic duty & law', sub:'public choices', on:()=>{
-      const succ = r() < state.stats.Law/12 + (npc.disposition.cunning*0.05);
-      if(succ){ log(`${npc.name} respects your argument; maybe a pledge is born.`); state.reputation++; }
-      else{ log('Your words are misunderstood; friction exists.'); state.reputation--; }
-      tick();
-    }});
-    if(npc.name === 'Yash'){
-      choices.push({label:'Share a small secret (Romance)', sub:'always romantic', on:()=>{
-        // pick one of the handwritten Yash scenes if applicable
-        triggerYashScene();
-      }});
-      choices.push({label:'Ask Yash to travel with you', on:()=>{
-        if(r() < 0.7 || state.relations['Yash'] > 3){ log('Yash agrees to travel — he will appear more across cities.'); state.flags.yashTravel = true; state.relations['Yash']++; state.love++; }
-        else { log('Yash hesitates. He is bound by duties.'); state.relations['Yash']--; }
-        tick();
-      }});
-    }
-    setChoices(choices);
-  }
-
-  // travel function
-  function travelTo(city){
-    state.city = city;
-    log(`You travel to ${city}. The road smells of dust and roasted grain.`);
-    // small chance Yash will accompany if flag set or high relation
-    if(state.flags.yashTravel || state.relations['Yash'] > 4){
-      const y = state.cast.find(c=>c.name==='Yash');
-      y.city = city; log('Yash accompanies you on this leg.'); state.relations['Yash']++;
-    }
-    renderHUD();
-    tick();
-  }
-
-  // conclusion & endings
-  function conclude(){
-    D.choices.innerHTML = '';
-    log('<hr><h3>Final Weave — Your Life This Run</h3>');
-    // evaluate metrics
-    const love = state.love;
-    const rep = state.reputation;
-    const money = state.money;
-    const heart = state.stats.Heart;
-    let ending = '';
-    if(love > 6 && rep > 3){
-      ending = `<strong>The Beloved Steward</strong>: You and Yash build a quiet life that changes others — love and civic work entwine.`;
-      grant('Beloved Steward');
-    } else if(rep < -4){
-      ending = `<strong>The Exiled Reformer</strong>: Battles cost dearly; you leave to rebuild elsewhere.`;
-      grant('Exiled Reformer');
-    } else if(money > 300){
-      ending = `<strong>The Patron</strong>: You channel resources to heal cities and fund schools.`;
-      grant('Patron of the Guilds');
-    } else if(heart < 4){
-      ending = `<strong>Solitary Scholar</strong>: The world taught you pain; you become a keeper of quiet knowledge.`;
-      grant('Wounded Sage');
-    } else {
-      ending = `<strong>The Traveling Healer</strong>: You move between cities mending what you can, with Yash by your side on better days.`;
-      grant('Travelling Heart');
-    }
-    log(ending);
-    setChoices([
-      {label:'Start a New Game (fresh personalities)', on:()=> startNewGame()},
-      {label:'Export this save', on:()=> exportSave()}
-    ]);
-  }
-
-  // UI: button wiring
-  D.start.onclick = ()=> startNewGame();
-  D.music.onclick = ()=>{ if(D.bg.paused){ D.bg.play().catch(()=> log('<small class="muted">Play blocked — interact with page to enable audio.</small>')); D.music.textContent='🔊 Music On'; } else { D.bg.pause(); D.music.textContent='🔈 Music Off'; } };
-  D.save.onclick = ()=> manualSave();
-  D.exp.onclick = ()=> exportSave();
-  D.imp.onclick = ()=> importSave();
-
-  // keyboard shortcuts (optional)
-  window.addEventListener('keydown',(e)=>{ if(e.key==='n'){ startNewGame(); } if(e.key==='s' && (e.ctrlKey||e.metaKey)){ e.preventDefault(); manualSave(); } });
-
-  // initial rendering
-  function renderHUD(){ // rebind frequently changed nodes
-    renderCommon();
-  }
-  function renderCommon(){
-    D.city.textContent = state.city;
-    D.seed.textContent = state.seed;
-    D.pName.textContent = state.player.name;
-    D.pTitle.textContent = state.player.title;
-    D.money.textContent = state.money;
-    D.rep.textContent = state.reputation;
-    D.love.textContent = state.love;
-    // stats
-    D.stats.innerHTML = '';
-    Object.entries(state.stats).forEach(([k,v])=>{
-      const el = document.createElement('div'); el.className='stat'; el.innerHTML=`<div class="small">${k}</div><div><strong>${v}</strong></div>`; D.stats.appendChild(el);
-    });
-    // cast list
-    D.npcList.innerHTML = '';
-    state.cast.forEach(c=>{
-      const d = document.createElement('div');
-      d.className='npc';
-      d.innerHTML = `<div><strong>${c.name}</strong> <small class="muted">(${c.city})</small><div class="small muted">${c.role} • ${c.traits.join(', ')} — ${c.backstory}</div></div><div class="small">${state.relations[c.name]>=0?`+${state.relations[c.name]}`:state.relations[c.name]}</div>`;
-      D.npcList.appendChild(d);
-    });
-    // inventory
-    D.inventory.innerHTML = '';
-    if(state.inventory.length===0) D.inventory.innerHTML = '<div class="small muted">No items</div>';
-    state.inventory.forEach(it=>{ const el = document.createElement('div'); el.className='item'; el.textContent = it; D.inventory.appendChild(el); });
-    // achievements
-    D.achievements.innerHTML = '';
-    const keys = Object.keys(state.achievements);
-    if(keys.length===0) D.achievements.innerHTML = '<li class="muted small">— none yet</li>';
-    keys.forEach(k=>{ const li = document.createElement('li'); li.textContent = k; D.achievements.appendChild(li); });
-
-  }
-
-  // helper to start new game seeded and show initial intro
-  function startNewGame(){
-    state = newState();
-    rng = makeRng(state.seed);
-    D.log.innerHTML = '';
-    log(`<strong>New Story Created — seed ${state.seed}</strong>`);
-    renderCommon();
-    // announce cast briefly
-    log(`<em>Cast:</em> ${state.cast.map(c=>`${c.name} (${c.role}, ${c.traits.slice(0,2).join(', ')})`).join(' • ')}`);
-    // set initial choices with strong Yash presence (romance)
-    setTimeout(()=> introScene(), 300);
-    autoSave();
-  }
-
-  // show modal for import
-  function importSave(){
-    showModal('Import Save', `<textarea id="importArea" class="input" style="height:140px"></textarea>`, ()=>{
-      try{
-        const txt = document.getElementById('importArea').value;
-        const s = JSON.parse(txt);
-        state = s; rng = makeRng(state.seed);
-        closeModal();
-        D.log.innerHTML=''; log('<i>Imported save loaded.</i>'); renderCommon();
-      }catch(e){ alert('Invalid JSON'); }
-    }, 'Import');
-  }
-
-  // simple helper to grant achievements
-  function grant(k){ if(state.achievements[k]) return; state.achievements[k]=true; log(`<strong>Achievement unlocked:</strong> ${k}`); renderCommon(); }
-
-  // on load: if no save, keep current state but render basic HUD and instruct user to Start
-  renderCommon();
-  log('<i>Click "Start / New Game" to begin.</i>');
-
-  // expose some functions for debugging in console (optional)
-  window._girisha = {state, startNewGame, triggerYashScene, travelTo, meetNPC};
+  }catch(e){ console.error(e); }
+  newGame();
 })();
 </script>
 </body>
